@@ -1,47 +1,42 @@
+
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+
+import { ref } from 'vue';
+
+const product = ref('Lemon Rice') ; 
+const description = ref( 'If you want, I can explain why (float)(a / b) behaves differently than (float)a / b with a step-by-step memory and type explanation.Do you want me to do that?' )
+const image = ref('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLqBvMKo40KrHWnrfC4vU-l49kdF2gTMKXlw&s')
+const flag = ref(false)
+const num = ref(0)
+
+const sizes = [1 , 2 , 3 , 4] ; 
+const shoesSize = ref(sizes)
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+<div>
+  {{product}}
+  {{description}}
+  <div>
+    <img v-bind:src="image" />
+  </div>
+  <div>
+    <p v-if="flag" >Lemon rice kahaoge</p>
+    <p v-else-if="num >= 10 " >dekha kamal </p>
+    <p v-else="flag" >kuch mat khao</p>
+    <button @click="num++">click :: {{ num }}</button>
+  </div>
+  <div>
+    <li>
+      <ul>
+        <div v-for="value in shoesSize" > {{value}}</div>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+      </ul>
+    </li>
+  </div>
+  <div style="display: flex; gap: 20px;" >
+  <button style="height: 100px; width: 200px;" @mouseover="num++" >{{ num }}</button>
+  <button style="height: 100px; width: 200px;" @mouseover="num--">{{ num }}</button>
+  </div>
+</div>
 </template>
-
-<style scoped>
-header {
-  line-height: 1.5;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
-</style>
