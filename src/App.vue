@@ -44,13 +44,17 @@ const shoesSize = ref(sizes)
 <script setup >
 import Layout from './components/Layout/Layout.vue';
 import Welcome from './components/Pages/Welcome.vue';
-
+import Dashboard from './components/Pages/Dashboard.vue';
+import Workout from './components/Pages/Workout.vue';
+const selectedDisplay = 3 ; 
 </script>
 
 <template>
-  <div style="background-color: #222; height: 100vh%; width:100vw "  >
+  <div style="background-color: #222; height: 100vh; width:100vw "  >
   <Layout>
-    <Welcome/>
+    <Welcome v-if="selectedDisplay == 1"  />
+    <Dashboard v-else-if="selectedDisplay == 2"  />
+    <Workout v-else-if="selectedDisplay == 3"  />
   </Layout>
 </div>
 </template>
