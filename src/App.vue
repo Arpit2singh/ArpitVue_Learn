@@ -1,4 +1,4 @@
-
+<!-- 
 <script setup>
 
 import { ref } from 'vue';
@@ -39,4 +39,20 @@ const shoesSize = ref(sizes)
   <button style="height: 100px; width: 200px;" @mouseover="num--">{{ num }}</button>
   </div>
 </div>
+</template> -->
+
+<script setup >
+import Layout from './components/Layout/Layout.vue';
+import Welcome from './components/Pages/Welcome.vue';
+
+</script>
+
+<template>
+  <div style="background-color: #222; height: 100vh%; width:100vw "  >
+  <Layout>
+    <Welcome/>
+  </Layout>
+</div>
 </template>
+
+<style scoped ></style>
